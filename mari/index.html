@@ -1,0 +1,2205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Mariana Geisel | Estética Regenerativa</title>
+  <meta
+    name="description"
+    content="Dra. Mariana Geisel — estética regenerativa e harmonização facial em Canoas/RS. Nota 5,0 no Google: atendimento humanizado e resultados naturais. Horário combinado."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      /* Fundo sólido da foto imgs/mari2.png — terracota (~#A65E3E) */
+      --terracotta: #A65E3E;
+      --terracotta-deep: #7A3F2E;
+      --terracotta-soft: #D9A088;
+      --sage: #9A9B87;
+      --copper: #C47855;
+      --sand: #D4A88C;
+      --ivory: #FAF3E8;
+      --ink: #38251A;
+      --shadow: rgba(45, 30, 17, 0.18);
+      --glass: rgba(250, 243, 232, 0.58);
+      --radius: 18px;
+      --container: min(1140px, 92vw);
+      --ease: 450ms cubic-bezier(.2, .9, .2, 1);
+      /* Blocos Pro Max (3 cores): terracota + marfim + tinta */
+      --p-accent: var(--terracotta);
+      --p-surface: var(--ivory);
+      --p-text: var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      /* Evita faixa branca no overscroll — mesmo tom quente do corpo */
+    }
+
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      position: relative;
+      isolation: isolate;
+      /* Base sempre na paleta: marfim + areia (nunca branco puro) */
+      background-color: color-mix(in srgb, var(--ivory) 82%, var(--sand) 18%);
+      background-image:
+        radial-gradient(ellipse 120% 85% at 0% -5%, color-mix(in srgb, var(--terracotta) 22%, transparent) 0%, transparent 58%),
+        radial-gradient(ellipse 90% 70% at 100% 5%, color-mix(in srgb, var(--sand) 55%, transparent) 0%, transparent 52%),
+        radial-gradient(ellipse 75% 55% at 50% 105%, color-mix(in srgb, var(--sage) 28%, transparent) 0%, transparent 58%),
+        radial-gradient(circle at 72% 42%, color-mix(in srgb, var(--copper) 12%, transparent) 0%, transparent 42%),
+        linear-gradient(
+          168deg,
+          color-mix(in srgb, var(--ivory) 94%, var(--terracotta-soft) 6%) 0%,
+          color-mix(in srgb, var(--ivory) 76%, var(--sand) 24%) 38%,
+          color-mix(in srgb, var(--ivory) 70%, var(--terracotta) 8%) 72%,
+          color-mix(in srgb, var(--ivory) 82%, var(--sage) 18%) 100%
+        );
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Orbes / calor — camada mais atrás */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 25%, color-mix(in srgb, var(--terracotta-soft) 35%, transparent) 0%, transparent 45%),
+        radial-gradient(circle at 88% 65%, color-mix(in srgb, var(--sand) 40%, transparent) 0%, transparent 48%),
+        radial-gradient(ellipse 50% 40% at 45% 80%, color-mix(in srgb, var(--terracotta-deep) 14%, transparent) 0%, transparent 55%);
+    }
+
+    /* Traços diagonais sutis — mesma paleta */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      opacity: 0.55;
+      background-image:
+        repeating-linear-gradient(
+          -18deg,
+          transparent,
+          transparent 52px,
+          color-mix(in srgb, var(--terracotta) 5%, transparent) 52px,
+          color-mix(in srgb, var(--terracotta) 5%, transparent) 53px
+        ),
+        repeating-linear-gradient(
+          24deg,
+          transparent,
+          transparent 80px,
+          color-mix(in srgb, var(--sage) 4%, transparent) 80px,
+          color-mix(in srgb, var(--sage) 4%, transparent) 81px
+        );
+    }
+
+    .texture {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      mix-blend-mode: multiply;
+      opacity: 0.26;
+      background-image:
+        radial-gradient(var(--terracotta) 0.5px, transparent 0.5px),
+        radial-gradient(color-mix(in srgb, var(--sage) 65%, transparent) 0.4px, transparent 0.4px);
+      background-size: 6px 6px, 9px 9px;
+      background-position: 0 0, 3px 4px;
+    }
+
+    .progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 4px;
+      z-index: 99;
+      background: linear-gradient(90deg, var(--copper), var(--sand), var(--sage));
+      box-shadow: 0 4px 14px rgba(166, 94, 62, 0.45);
+      transition: width 120ms linear;
+    }
+
+    .container {
+      width: var(--container);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      margin: 14px auto 0;
+      width: var(--container);
+      isolation: isolate;
+      overflow: hidden;
+      border-radius: 999px;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      /* Glass: opacidade alta + blur forte (Pro Max: legível em light mode) */
+      backdrop-filter: blur(16px) saturate(1.35);
+      -webkit-backdrop-filter: blur(16px) saturate(1.35);
+      background: linear-gradient(
+        125deg,
+        color-mix(in srgb, var(--ivory) 88%, transparent) 0%,
+        color-mix(in srgb, var(--ivory) 72%, var(--sand) 28%) 48%,
+        color-mix(in srgb, var(--ivory) 78%, transparent) 100%
+      );
+      /* Borda e luz superior mais difusas — evita “filete” branco no topo */
+      border: 1px solid color-mix(in srgb, #fff 38%, var(--sand) 62%);
+      box-shadow:
+        inset 0 1px 2px color-mix(in srgb, #fff 28%, transparent),
+        inset 0 -1px 2px color-mix(in srgb, var(--terracotta) 8%, transparent),
+        0 18px 40px rgba(90, 56, 40, 0.14),
+        0 4px 12px rgba(166, 94, 62, 0.08);
+      transition:
+        box-shadow 0.35s cubic-bezier(0.2, 0.85, 0.25, 1),
+        transform 0.35s cubic-bezier(0.2, 0.85, 0.25, 1),
+        border-color 0.35s ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header {
+        animation: header-glass-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+    }
+
+    @keyframes header-glass-in {
+      from {
+        opacity: 0;
+        transform: translateY(-14px) scale(0.97);
+        filter: blur(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        105deg,
+        transparent 28%,
+        color-mix(in srgb, #fff 14%, transparent) 50%,
+        transparent 72%
+      );
+      opacity: 0.38;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .site-header::after {
+        content: "";
+        position: absolute;
+        inset: -40% -20%;
+        background: linear-gradient(
+          115deg,
+          transparent 42%,
+          color-mix(in srgb, var(--copper) 14%, transparent) 50%,
+          transparent 58%
+        );
+        animation: header-glass-shimmer 8s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+    }
+
+    @keyframes header-glass-shimmer {
+      0%,
+      100% {
+        transform: translateX(-6%) rotate(0.001deg);
+        opacity: 0.35;
+      }
+      50% {
+        transform: translateX(6%) rotate(0.001deg);
+        opacity: 0.65;
+      }
+    }
+
+    .site-header > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-header:hover {
+        box-shadow:
+          inset 0 1px 3px color-mix(in srgb, #fff 32%, transparent),
+          inset 0 -1px 2px color-mix(in srgb, var(--terracotta) 10%, transparent),
+          0 22px 48px rgba(90, 56, 40, 0.18),
+          0 8px 20px rgba(166, 94, 62, 0.12);
+        transform: translateY(-1px);
+      }
+    }
+
+    .brand {
+      font-family: "Cinzel", serif;
+      letter-spacing: .08em;
+      font-weight: 700;
+      color: #5c3d2e;
+      font-size: 1rem;
+      transition: color 0.28s ease, letter-spacing 0.35s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .site-header:hover .brand {
+        letter-spacing: 0.1em;
+      }
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+      font-size: .9rem;
+      position: relative;
+      padding: 0.28em 0.1em;
+      transition: color 0.26s ease, transform 0.26s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--copper), var(--terracotta-soft));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.2, 0.85, 0.25, 1);
+      opacity: 0.95;
+    }
+
+    nav a:hover {
+      color: #8b4a32;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      nav a:hover {
+        transform: translateY(-1px);
+      }
+
+      nav a:hover::after {
+        transform: scaleX(1);
+      }
+    }
+
+    nav a:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    nav a:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .btn {
+      position: relative;
+      border: none;
+      border-radius: 999px;
+      padding: .72rem 1.2rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 700;
+      overflow: hidden;
+      isolation: isolate;
+      transition:
+        transform 0.28s cubic-bezier(0.2, 0.85, 0.25, 1),
+        box-shadow 0.28s cubic-bezier(0.2, 0.85, 0.25, 1),
+        filter 0.28s ease;
+    }
+
+    .btn-main {
+      color: var(--ivory);
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--copper) 94%, #fff 6%) 0%,
+        var(--terracotta-deep) 52%,
+        color-mix(in srgb, var(--terracotta) 88%, var(--sand) 12%) 100%
+      );
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 35%, transparent) inset,
+        0 10px 28px rgba(122, 63, 46, 0.38);
+      border: 1px solid color-mix(in srgb, #fff 28%, transparent);
+    }
+
+    .btn-main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        105deg,
+        transparent 36%,
+        color-mix(in srgb, #fff 38%, transparent) 48%,
+        transparent 60%
+      );
+      opacity: 0.45;
+      transform: translateX(-100%) skewX(-12deg);
+      transition: transform 0.5s cubic-bezier(0.2, 0.85, 0.25, 1);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 42%, transparent) inset,
+        0 14px 32px rgba(90, 48, 36, 0.48);
+      filter: brightness(1.03);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .btn-main:hover::before {
+        transform: translateX(100%) skewX(-12deg);
+      }
+    }
+
+    .btn-main:focus-visible {
+      outline: 2px solid var(--ivory);
+      outline-offset: 3px;
+    }
+
+    .hero {
+      width: var(--container);
+      margin: 2.4rem auto 5rem;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero h1 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(2rem, 4.8vw, 4.3rem);
+      line-height: 1.08;
+      margin-bottom: 1rem;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      max-width: 58ch;
+      color: var(--ink);
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: calc(var(--radius) + 10px);
+      overflow: hidden;
+      min-height: 470px;
+      box-shadow: 0 30px 45px rgba(90, 56, 40, 0.18);
+      transform-style: preserve-3d;
+    }
+
+    /* Gradiente linear sobre mari2.png — luz do canto superior esquerdo + profundidade */
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(
+        152deg,
+        color-mix(in srgb, var(--ivory) 52%, transparent) 0%,
+        color-mix(in srgb, var(--terracotta-soft) 38%, transparent) 18%,
+        color-mix(in srgb, var(--sand) 22%, transparent) 34%,
+        transparent 46%,
+        color-mix(in srgb, var(--terracotta) 16%, transparent) 62%,
+        color-mix(in srgb, var(--terracotta-deep) 42%, transparent) 88%,
+        color-mix(in srgb, var(--ink) 28%, transparent) 100%
+      );
+    }
+
+    .hero-card img {
+      position: relative;
+      z-index: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      transition: transform 1s ease;
+    }
+
+    .hero-card:hover img {
+      transform: scale(1.15);
+    }
+
+    .hero-badge {
+      position: absolute;
+      z-index: 2;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(250, 243, 232, 0.88);
+      backdrop-filter: blur(4px);
+      border: 1px solid #fff;
+      border-radius: 14px;
+      padding: .65rem .9rem;
+      font-weight: 700;
+      color: var(--copper);
+    }
+
+    /* —— UI/UX Pro Max: faixa de confiança + valor (só p-accent / p-surface / p-text) —— */
+    .trust-strip {
+      width: min(1140px, 92vw);
+      margin: -2rem auto 3rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: calc(var(--radius) + 6px);
+      background: color-mix(in srgb, var(--p-surface) 94%, var(--p-accent) 6%);
+      border: 1px solid color-mix(in srgb, var(--p-accent) 22%, transparent);
+      box-shadow: 0 18px 36px color-mix(in srgb, var(--p-text) 8%, transparent);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .trust-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      cursor: default;
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .trust-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .trust-item svg {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      color: var(--p-accent);
+    }
+
+    .trust-item strong {
+      display: block;
+      font-family: "Cinzel", serif;
+      font-size: 0.95rem;
+      color: var(--p-text);
+      margin-bottom: 0.2rem;
+    }
+
+    .trust-item span {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      color: color-mix(in srgb, var(--p-text) 88%, transparent);
+    }
+
+    .value-bento {
+      width: var(--container);
+      margin: 0 auto 4rem;
+    }
+
+    .value-bento .heading h2 {
+      color: var(--p-accent);
+    }
+
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .bento-cell {
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      background: linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--p-surface) 96%, var(--p-accent) 4%),
+        color-mix(in srgb, var(--p-surface) 88%, var(--p-accent) 12%)
+      );
+      border: 1px solid color-mix(in srgb, var(--p-accent) 18%, transparent);
+      box-shadow: 0 12px 28px color-mix(in srgb, var(--p-text) 6%, transparent);
+      transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
+      cursor: default;
+    }
+
+    .bento-cell:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 34px color-mix(in srgb, var(--p-text) 10%, transparent);
+      border-color: color-mix(in srgb, var(--p-accent) 32%, transparent);
+    }
+
+    .bento-cell h3 {
+      font-family: "Cinzel", serif;
+      font-size: 1.05rem;
+      color: var(--p-text);
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bento-cell h3 svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      color: var(--p-accent);
+    }
+
+    .bento-cell p {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: color-mix(in srgb, var(--p-text) 92%, transparent);
+    }
+
+    .bento-cell.span-row {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .bento-cell.span-row p {
+      max-width: 52ch;
+      margin: 0;
+    }
+
+    .btn-outline {
+      color: var(--p-text);
+      cursor: pointer;
+      backdrop-filter: blur(12px) saturate(1.2);
+      -webkit-backdrop-filter: blur(12px) saturate(1.2);
+      background: color-mix(in srgb, var(--p-surface) 82%, transparent);
+      border: 1px solid color-mix(in srgb, var(--p-accent) 45%, #fff 55%);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 55%, transparent) inset,
+        0 8px 20px color-mix(in srgb, var(--p-text) 8%, transparent);
+      transition:
+        transform 0.28s cubic-bezier(0.2, 0.85, 0.25, 1),
+        box-shadow 0.28s ease,
+        background 0.28s ease,
+        border-color 0.28s ease;
+    }
+
+    .btn-outline:hover {
+      background: color-mix(in srgb, var(--p-accent) 16%, var(--p-surface));
+      transform: translateY(-2px);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 65%, transparent) inset,
+        0 12px 26px color-mix(in srgb, var(--p-text) 14%, transparent);
+      border-color: color-mix(in srgb, var(--p-accent) 62%, #fff 38%);
+    }
+
+    .btn-outline:focus-visible {
+      outline: 2px solid var(--p-accent);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header {
+        animation: none;
+      }
+
+      .site-header::after {
+        animation: none !important;
+      }
+
+      .trust-item:hover,
+      .bento-cell:hover,
+      .btn-outline:hover,
+      .btn-main:hover,
+      nav a:hover,
+      .site-header:hover {
+        transform: none;
+      }
+
+      .btn-main::before {
+        transition: none;
+      }
+
+      .whatsapp-float:hover,
+      .footer-social a:hover {
+        transform: none;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .btn-main:hover::before {
+          transform: translateX(-100%) skewX(-12deg);
+        }
+      }
+    }
+
+    section {
+      padding: 2rem 0 4rem;
+    }
+
+    .heading {
+      margin-bottom: 1.6rem;
+    }
+
+    .heading h2 {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.6rem, 2.6vw, 2.6rem);
+      color: var(--copper);
+      margin-bottom: .6rem;
+    }
+
+    .heading p {
+      color: var(--ink);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .service {
+      background: linear-gradient(
+        170deg,
+        rgba(250, 243, 232, 0.96),
+        rgba(212, 168, 140, 0.2)
+      );
+      border-radius: var(--radius);
+      border: 1px solid #ffffff90;
+      padding: 1.2rem;
+      box-shadow: 0 10px 20px rgba(140, 100, 72, 0.12);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 26px rgba(110, 72, 52, 0.16);
+    }
+
+    .service h3 {
+      margin-bottom: .5rem;
+      color: var(--copper);
+    }
+
+    .service p {
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    /* Galeria: grid em tablet/desktop; carrossel horizontal + dots só no celular */
+    .gallery-shell {
+      margin-top: 1rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+      gap: 1rem;
+    }
+
+    @media (min-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .gallery-item {
+      position: relative;
+      margin: 0;
+      border-radius: calc(var(--radius) + 6px);
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      box-shadow: 0 16px 32px rgba(100, 60, 42, 0.18);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(1.08);
+      transition: transform 0.26s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .gallery-item:hover img {
+        transform: scale(1.04);
+      }
+    }
+
+    /* Celular: carrossel com scroll-snap — sem setas; indicadores em .gallery-dots */
+    @media (max-width: 640px) {
+      .gallery-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 0.65rem;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: 0;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 2px;
+      }
+
+      .gallery-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .gallery-item {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+      }
+    }
+
+    @media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+      .gallery-grid {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+      .gallery-grid {
+        scroll-behavior: smooth;
+      }
+    }
+
+    .gallery-dots {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+      padding: 0 0.25rem;
+      min-height: 1.1rem;
+    }
+
+    @media (max-width: 640px) {
+      .gallery-dots {
+        display: flex;
+      }
+    }
+
+    .gallery-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: color-mix(in srgb, var(--terracotta) 32%, var(--ivory) 68%);
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--sand) 40%, transparent);
+      transition: width 0.22s var(--ease), background 0.22s var(--ease), opacity 0.22s var(--ease);
+    }
+
+    .gallery-dot[aria-current="true"] {
+      width: 1.15rem;
+      background: color-mix(in srgb, var(--copper) 88%, var(--terracotta-deep) 12%);
+      box-shadow: 0 1px 4px rgba(90, 56, 40, 0.2);
+    }
+
+    .gallery-dot:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 3px;
+    }
+
+    .gallery-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      right: 14px;
+      max-width: calc(100% - 28px);
+      color: #fff;
+      background: rgba(166, 94, 62, 0.72);
+      backdrop-filter: blur(6px);
+      border: 1px solid #ffffff66;
+      border-radius: 12px;
+      padding: .45rem .7rem;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.25;
+    }
+
+    .location {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+
+    .map-card,
+    .cta-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: rgba(250, 243, 232, 0.78);
+      border: 1px solid #fff;
+      box-shadow: 0 12px 24px rgba(166, 94, 62, 0.14);
+      height: 100%;
+    }
+
+    .cta-card {
+      padding: 1.3rem;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      border: 0;
+      filter: sepia(.24) saturate(.74) hue-rotate(-8deg);
+    }
+
+    footer {
+      margin-top: 2rem;
+      padding: 2rem 0 3rem;
+      text-align: center;
+      color: var(--ink);
+      font-size: .95rem;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      color: var(--ivory);
+      background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--copper) 90%, var(--terracotta-deep) 10%) 0%,
+        var(--terracotta-deep) 100%
+      );
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 28%, transparent) inset,
+        0 8px 20px rgba(122, 63, 46, 0.32);
+      transition: transform 0.28s cubic-bezier(0.2, 0.85, 0.25, 1),
+        box-shadow 0.28s ease,
+        color 0.28s ease;
+    }
+
+    .footer-social a:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 35%, transparent) inset,
+        0 12px 28px rgba(122, 63, 46, 0.4);
+      color: var(--ivory);
+    }
+
+    .footer-social a svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .footer-social a:focus-visible {
+      outline: 2px solid var(--copper);
+      outline-offset: 3px;
+    }
+
+    /* Botão flutuante WhatsApp */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(
+        135deg,
+        #25D366 0%,
+        #128C7E 100%
+      );
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 35%, transparent) inset,
+        0 12px 28px rgba(37, 211, 102, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.15);
+      color: #fff;
+      text-decoration: none;
+      transition: transform 0.3s cubic-bezier(0.2, 0.85, 0.25, 1),
+        box-shadow 0.3s ease,
+        filter 0.3s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow:
+        0 1px 0 color-mix(in srgb, #fff 45%, transparent) inset,
+        0 16px 36px rgba(37, 211, 102, 0.5),
+        0 6px 16px rgba(0, 0, 0, 0.18);
+      color: #fff;
+      filter: brightness(1.05);
+    }
+
+    .whatsapp-float:focus-visible {
+      outline: 2px solid #25D366;
+      outline-offset: 4px;
+    }
+
+    .whatsapp-float svg {
+      width: 30px;
+      height: 30px;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .whatsapp-float {
+        bottom: 1rem;
+        right: 1rem;
+        width: 52px;
+        height: 52px;
+      }
+
+      .whatsapp-float svg {
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    .rating-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      background: linear-gradient(
+        135deg,
+        rgba(250, 243, 232, 0.96),
+        rgba(212, 168, 140, 0.16)
+      );
+      border: 1px solid #fff;
+      box-shadow: 0 6px 16px rgba(120, 80, 56, 0.12);
+      font-weight: 700;
+      color: var(--copper);
+      font-size: 0.92rem;
+    }
+
+    .rating-hero .stars {
+      color: var(--copper);
+      letter-spacing: 0.06em;
+      font-size: 1.08rem;
+      text-shadow: 0 3px 8px rgba(166, 94, 62, 0.35);
+    }
+
+    .rating-hero span.muted {
+      font-weight: 500;
+      color: var(--ink);
+      font-size: 0.85rem;
+    }
+
+    .reviews-carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: calc(var(--radius) + 6px);
+      padding: 0.35rem 0;
+      mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .reviews-track {
+      display: flex;
+      gap: 1rem;
+      width: max-content;
+      will-change: transform;
+    }
+
+    .review-card {
+      flex: 0 0 clamp(260px, 30vw, 390px);
+      background: linear-gradient(
+        165deg,
+        rgba(250, 243, 232, 0.98),
+        rgba(212, 168, 140, 0.2)
+      );
+      border-radius: var(--radius);
+      border: 1px solid #ffffff95;
+      padding: 1.15rem 1.2rem;
+      box-shadow: 0 10px 22px rgba(110, 80, 58, 0.15);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-start;
+      gap: 0.55rem;
+      margin-bottom: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .review-stars {
+      color: var(--copper);
+      letter-spacing: 0.08em;
+      font-size: 1.02rem;
+      text-shadow: 0 2px 8px rgba(166, 94, 62, 0.22);
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .review-date {
+      font-size: 0.85rem;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .review-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px rgba(90, 60, 42, 0.18);
+    }
+
+    .review-card p {
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 0.95rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .review-card footer {
+      margin: 0;
+      padding: 0;
+      text-align: left;
+      font-size: 0.82rem;
+      color: var(--copper);
+    }
+
+    .review-card strong {
+      display: block;
+      color: var(--copper);
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Mesmo padrão visual dos cards de serviço / review-card (sem branco puro) */
+    .review-card--google {
+      flex: 0 0 clamp(280px, 32vw, 400px);
+      background: linear-gradient(
+        165deg,
+        rgba(250, 243, 232, 0.98),
+        rgba(212, 168, 140, 0.2)
+      );
+      border-radius: var(--radius);
+      border: 1px solid #ffffff95;
+      padding: 1.15rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      box-shadow: 0 10px 22px rgba(110, 80, 58, 0.15);
+      transition: transform var(--ease), box-shadow var(--ease);
+    }
+
+    .review-card--google .review-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .review-card--google .review-stars {
+      color: var(--copper);
+      font-size: 1.05rem;
+    }
+
+    .review-google-mark {
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .review-card--google .review-card-text {
+      flex: 1;
+      color: var(--ink);
+      line-height: 1.65;
+      font-size: 0.94rem;
+      margin: 0 0 0.85rem;
+    }
+
+    .review-card--google .review-card-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(212, 168, 140, 0.38);
+    }
+
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid color-mix(in srgb, var(--copper) 35%, transparent);
+    }
+
+    .review-avatar--ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Cinzel", serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--copper);
+      background: linear-gradient(
+        150deg,
+        rgba(250, 243, 232, 0.95),
+        rgba(212, 168, 140, 0.28)
+      );
+      border: 1px solid #ffffff90;
+    }
+
+    .review-card--google .review-name {
+      font-family: "Cinzel", serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--copper);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .review-card--google .review-meta-line {
+      font-size: 0.78rem;
+      color: var(--ink);
+      opacity: 0.82;
+      font-weight: 500;
+    }
+
+    .reviews-carousel--scroll {
+      overflow-x: auto;
+      mask-image: none;
+      scroll-behavior: smooth;
+    }
+
+    .reviews-carousel--scroll .reviews-track {
+      width: auto;
+      flex-wrap: nowrap;
+      padding-bottom: 0.35rem;
+    }
+
+    /* Instagram — split com mockup 3D (galeria → instagram → avaliações) */
+    .instagram-section {
+      padding: 3rem 0 4rem;
+    }
+
+    .instagram-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2.5rem;
+      max-width: 100%;
+    }
+
+    .instagram-split__media {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .instagram-mockup-wrap {
+      position: relative;
+      max-width: min(380px, 95%);
+      filter: drop-shadow(0 24px 48px rgba(90, 56, 40, 0.22));
+    }
+
+    .instagram-mockup-img {
+      width: 110%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+    }
+
+    @keyframes instagram-mockup-float {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .instagram-mockup-wrap {
+        animation: instagram-mockup-float 5.5s ease-in-out infinite;
+      }
+    }
+
+    .instagram-split__content {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 0.5rem 0;
+    }
+
+    .instagram-split__icon {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(
+        circle at 30% 100%,
+        color-mix(in srgb, var(--copper) 85%, #f5c4a8 15%) 0%,
+        color-mix(in srgb, var(--terracotta-deep) 92%, var(--ink) 8%) 72%
+      );
+      color: var(--ivory);
+      box-shadow:
+        0 2px 0 color-mix(in srgb, #fff 25%, transparent) inset,
+        0 8px 18px color-mix(in srgb, var(--terracotta-deep) 35%, transparent);
+    }
+
+    .instagram-split__icon svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+
+    .instagram-split__title {
+      font-family: "Cinzel", serif;
+      font-size: clamp(1.4rem, 2.6vw, 2rem);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      margin: 0;
+    }
+
+    .instagram-split__text {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: color-mix(in srgb, var(--ink) 85%, transparent);
+      max-width: 42ch;
+      margin: 0;
+    }
+
+    .instagram-split__link {
+      margin-top: 0.5rem;
+      align-self: flex-start;
+    }
+
+    @media (max-width: 960px) {
+      .instagram-split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .instagram-split__media {
+        order: 1;
+      }
+
+      .instagram-split__content {
+        order: 2;
+        text-align: center;
+        align-items: center;
+      }
+
+      .instagram-split__text {
+        text-align: center;
+        margin-inline: auto;
+      }
+
+      .instagram-split__link {
+        align-self: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .instagram-section {
+        padding: 2rem 0 3rem;
+      }
+
+      .instagram-mockup-wrap {
+        max-width: min(320px, 100%);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px) scale(.98);
+      transition: opacity 850ms ease, transform 850ms cubic-bezier(.2, .85, .25, 1);
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .parallax {
+      will-change: translate;
+      transform: none;
+    }
+
+    @media (max-width: 960px) {
+      nav {
+        display: none;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        margin-top: 1.3rem;
+      }
+
+      .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 1.1rem;
+      }
+
+      .trust-strip {
+        margin-top: 0;
+      }
+
+      .bento-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .bento-cell.span-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .location {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .site-header {
+        border-radius: 14px;
+      }
+
+      .hero-card {
+        min-height: 320px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .review-card {
+        flex-basis: min(82vw, 320px);
+      }
+    }
+
+    button {
+  font-family: inherit;
+  font-size: 20px;
+  background: linear-gradient(130deg, var(--copper), var(--terracotta-deep));
+  color: var(--ivory);
+  padding: 0.7em 1em;
+  padding-left: 0.9em;
+  display: flex;
+  align-items: center;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+
+button span {
+  display: block;
+  margin-left: 0.3em;
+  transition: all 0.3s ease-in-out;
+}
+
+button svg {
+  display: block;
+  transform-origin: center center;
+  transition: transform 0.3s ease-in-out;
+}
+
+button:hover .svg-wrapper {
+  animation: fly-1 0.6s ease-in-out infinite alternate;
+}
+
+button:hover svg {
+  transform: translateX(1.2em) rotate(45deg) scale(1.1);
+}
+
+button:hover span {
+  transform: translateX(5em);
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+@keyframes fly-1 {
+  from {
+    transform: translateY(0.1em);
+  }
+
+  to {
+    transform: translateY(-0.1em);
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div class="texture"></div>
+  <div class="progress" id="progress"></div>
+
+  <header class="site-header">
+    <div class="brand">Dra. Mariana Geisel</div>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#avaliacoes">Depoimentos</a>
+      <a href="#valor">Experiência</a>
+      <a href="#localizacao">Localização</a>
+    </nav>
+    <a class="btn btn-main" href="#localizacao">Agendar minha avaliação</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="reveal" style="--delay:120ms;">
+        <div class="rating-hero" aria-label="Nota no Google: 5 de 5 estrelas">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          <span>5,0</span>
+          <span class="muted">Google</span>
+        </div>
+        <h1>Para quem escolheu envelhecer bem</h1>
+        <p>
+          Você quer naturalidade — não outro rosto. Com a <strong>Dra. Mariana Geisel</strong>,
+          em Canoas: consulta com tempo, segurança clínica e acompanhamento pós-procedimento.
+          Resultado que se nota no espelho, sem exagero.
+        </p>
+        <a class="btn btn-main" href="#localizacao">Agendar minha avaliação</a>
+      </div>
+      <div class="hero-card reveal parallax" data-speed="0.08">
+        <!-- Coloque sua foto do consultório ou da Dra. como hero.jpg nesta pasta -->
+        <img
+          src="imgs/mari2.png"
+          alt="Dra. Mariana Geisel — consultório de estética regenerativa"
+        />
+      </div>
+    </section>
+
+    <section class="trust-strip reveal" id="confianca" aria-label="Indicadores de confiança">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linejoin="round"/>
+            <path d="m9 12 2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <strong>Segurança clínica</strong>
+            <span>Você sai sabendo o porquê de cada escolha — com critério médico e tranquilidade.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 5.75 7-5.75Z" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <strong>Atendimento humanizado</strong>
+            <span>Aqui ninguém te apressa: dúvidas são ouvidas e explicadas com calma, na sua língua.</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M11 20a7 7 0 0 1-1.2-13.9C15.5 5 17 4.5 19 2c1 2 2 3.5 2 8.5 0 2.5-1.5 5.5-4 7.5-1.5 1-2.5 2-3 2.5-.5.5-1.5 1-2.5 1-2.5 0-4-1.5-4-4z" stroke-linejoin="round"/>
+            <path d="M11 20c-2-3-2-7-1-10" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>Resultados naturais</strong>
+            <span>O objetivo é você bonita de verdade — com viço e leveza, sem artificialidade.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="value-bento container reveal" id="valor">
+      <div class="heading">
+        <h2>Uma experiência que não termina na cadeira</h2>
+        <p>Da primeira mensagem ao pós-procedimento, o foco é você se sentir segura, informada e cuidada — não só no dia, mas nos dias que vêm depois.</p>
+      </div>
+      <div class="bento-grid">
+        <article class="bento-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke-linecap="round"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" stroke-linejoin="round"/>
+              <path d="M8 7h8M8 11h6" stroke-linecap="round"/>
+            </svg>
+            Consulta com tempo
+          </h3>
+          <p>Tempo de verdade para ouvir o que te incomoda no espelho e montar um plano que faça sentido para a sua rotina — sem correria.</p>
+        </article>
+        <article class="bento-cell">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Continuidade do cuidado
+          </h3>
+          <p>Depois do procedimento, você não fica sozinha: orientações claras e canal aberto quando surgir qualquer dúvida.</p>
+        </article>
+        <article class="bento-cell span-row">
+          <p>
+            Ainda está pesando se é o momento? Converse com a equipe, conheça o espaço em Canoas e saia com clareza — sem compromisso com o que não for para você.
+          </p>
+          <a class="btn btn-outline" href="#localizacao">Quero combinar um horário</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="servicos" class="container">
+      <div class="heading reveal">
+        <h2>O que faz sentido para o seu rosto — e para o seu ritmo</h2>
+        <p>Cada plano nasce da sua história, da sua pele e do que você quer sentir ao se olhar. Abaixo, três caminhos que costumam conversar com quem busca elegância sem exagero.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service reveal" style="--delay:100ms;">
+          <h3>Harmonização facial</h3>
+          <p>Equilíbrio e frescor — para o seu rosto ganhar leveza e definição onde precisa, sem perder o que torna você reconhecível.</p>
+        </article>
+        <article class="service reveal" style="--delay:200ms;">
+          <h3>Estética regenerativa</h3>
+          <p>Mais viço, mais firmeza na medida certa: estímulo à sua pele para ela responder com saúde e naturalidade ao longo do tempo.</p>
+        </article>
+        <article class="service reveal" style="--delay:300ms;">
+          <h3>Protocolo sob medida</h3>
+          <p>Nada de receita genérica: combinações pensadas para o seu objetivo, com acompanhamento para o resultado amadurecer bonito.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="galeria" class="container">
+      <div class="heading reveal">
+        <h2>Resultados reais, ambiente acolhedor</h2>
+        <p>Um lugar em Canoas onde você respira antes de decidir — e onde o cuidado aparece nos detalhes, como quem já esteve aqui descreve nas avaliações.</p>
+      </div>
+
+      <div class="gallery-shell reveal">
+        <div
+          class="gallery-grid"
+          id="galleryTrack"
+          role="region"
+          aria-label="Galeria de fotos da clínica"
+        >
+          <figure class="gallery-item">
+            <img src="imgs/1.jpg" alt="Ambiente da clínica Dra. Mariana Geisel" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/10.png" alt="Espaço de atendimento estético" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/3.jpg" alt="Clínica estética regenerativa" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/4.jpg" alt="Experiência na clínica" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/5.jpg" alt="Experiência na clínica" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/6.jpg" alt="Experiência na clínica" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/7.jpg" alt="Experiência na clínica" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/8.jpg" alt="Experiência na clínica" loading="lazy" />
+          </figure>
+          <figure class="gallery-item">
+            <img src="imgs/9.jpg" alt="Experiência na clínica" loading="lazy" />
+          </figure>
+        </div>
+        <div class="gallery-dots" id="galleryDots" role="group" aria-label="Navegar entre as fotos da galeria"></div>
+      </div>
+    </section>
+
+    <section id="instagram" class="container instagram-section" aria-label="Instagram">
+      <div class="instagram-split reveal">
+        <div class="instagram-split__media">
+          <div class="instagram-mockup-wrap">
+            <img class="instagram-mockup-img" 
+              src="imgs/mockup3D.png"
+              alt="Perfil @dramarianageisel no Instagram — harmonização facial e resultados"
+              loading="lazy" />
+          </div>
+        </div>
+        <div class="instagram-split__content">
+          <div class="instagram-split__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 7.2c-2.65 0-4.8 2.15-4.8 4.8s2.15 4.8 4.8 4.8 4.8-2.15 4.8-4.8-2.15-4.8-4.8-4.8zm0 7.9c-1.71 0-3.1-1.39-3.1-3.1s1.39-3.1 3.1-3.1 3.1 1.39 3.1 3.1-1.39 3.1-3.1 3.1z" fill="currentColor"/>
+              <path d="M16.8 6.4c0 .66-.54 1.2-1.2 1.2s-1.2-.54-1.2-1.2.54-1.2 1.2-1.2 1.2.54 1.2 1.2z" fill="currentColor"/>
+              <path d="M12 2c2.82 0 3.17.01 4.28.06 1.1.05 1.85.24 2.51.51.68.27 1.26.64 1.84 1.22.58.58.95 1.16 1.22 1.84.27.66.46 1.41.51 2.51.05 1.11.06 1.46.06 4.28s-.01 3.17-.06 4.28c-.05 1.1-.24 1.85-.51 2.51-.27.68-.64 1.26-1.22 1.84-.58.58-1.16.95-1.84 1.22-.66.27-1.41.46-2.51.51-1.11.05-1.46.06-4.28.06s-3.17-.01-4.28-.06c-1.1-.05-1.85-.24-2.51-.51-.68-.27-1.26-.64-1.84-1.22-.58-.58-.95-1.16-1.22-1.84-.27-.66-.46-1.41-.51-2.51-.05-1.11-.06-1.46-.06-4.28s.01-3.17.06-4.28c.05-1.1.24-1.85.51-2.51.27-.68.64-1.26 1.22-1.84.58-.58 1.16-.95 1.84-1.22.66-.27 1.41-.46 2.51-.51 1.11-.05 1.46-.06 4.28-.06zm0-1.8c-2.87 0-3.23.01-4.36.06-1.12.05-1.89.23-2.56.49a5.46 5.46 0 0 0-1.97 1.29 5.46 5.46 0 0 0-1.29 1.97c-.26.67-.44 1.44-.49 2.56-.05 1.13-.06 1.49-.06 4.36s.01 3.23.06 4.36c.05 1.12.23 1.89.49 2.56.28.74.66 1.37 1.29 1.97.6.63 1.23 1.01 1.97 1.29.67.26 1.44.44 2.56.49 1.13.05 1.49.06 4.36.06s3.23-.01 4.36-.06c1.12-.05 1.89-.23 2.56-.49a5.46 5.46 0 0 0 1.97-1.29 5.46 5.46 0 0 0 1.29-1.97c.26-.67.44-1.44.49-2.56.05-1.13.06-1.49.06-4.36s-.01-3.23-.06-4.36c-.05-1.12-.23-1.89-.49-2.56a5.46 5.46 0 0 0-1.29-1.97 5.46 5.46 0 0 0-1.97-1.29c-.67-.26-1.44-.44-2.56-.49-1.13-.05-1.49-.06-4.36-.06z" fill="currentColor"/>
+            </svg>
+          </div>
+          <h2 class="instagram-split__title">Veja muito mais no nosso Instagram</h2>
+          <p class="instagram-split__text">Antes e depois, bastidores e novidades do dia a dia da clínica. Um feed que traduz a experiência do consultório.</p>
+          <a
+            class="btn btn-main instagram-split__link"
+            href="https://www.instagram.com/dramarianageisel/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Abrir @dramarianageisel
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos: GET /api/google-reviews (Vercel: api/google-reviews.js | Netlify: netlify.toml + functions).
+         Variáveis: GOOGLE_MAPS_API_KEY (Places API New), GOOGLE_PLACE_ID. Sem servidor, usa lista FALLBACK_REVIEWS no script. -->
+    <section id="avaliacoes" class="container">
+      <div class="heading reveal">
+        <h2>Quem já passou por aqui</h2>
+        <p id="reviewsSummary"><strong>★★★★★</strong> · <strong>5,0 no Google</strong> · mulheres que buscaram naturalidade e se sentiram acolhidas</p>
+      </div>
+      <div
+        class="reviews-carousel reveal"
+        id="reviewsCarousel"
+        aria-label="Depoimentos do Google"
+        aria-busy="true"
+      >
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+    </section>
+
+    <section id="localizacao" class="container">
+      <div class="heading reveal">
+        <h2>Canoas: seu próximo passo começa com uma conversa</h2>
+        <p>Av. Getúlio Vargas, Mal. Rondon — atendimento com horário combinado, no ritmo da sua agenda.</p>
+      </div>
+
+      <div class="location">
+        <article class="cta-card reveal" style="--delay:100ms;">
+          <h3 style="font-family:'Cinzel',serif; margin-bottom:.5rem;">Dra. Mariana Geisel</h3>
+          <p style="line-height:1.7; margin-bottom:1rem; color:var(--ink);">
+            Estética regenerativa e harmonização facial<br />
+            Av. Getúlio Vargas, 4831 — Sala 409<br />
+            Mal. Rondon · Canoas — RS<br />
+            CEP 92020-333 · Brasil
+          </p>
+          <!-- Substitua pelo WhatsApp real da clínica (DDI 55 + DDD + número, só dígitos) -->
+          <button onclick="window.open('https://api.whatsapp.com/send?phone=5551999999999&text=Ol%C3%A1%2C%20Dra.%20Mariana%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o.', '_blank')">
+            <div class="svg-wrapper-1">
+              <div class="svg-wrapper">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  height="24"
+                >
+                  <path fill="none" d="M0 0h24v24H0z"></path>
+                  <path
+                    fill="currentColor"
+                    d="M1.946 9.315c-.522-.174-.527-.455.01-.634l19.087-6.362c.529-.176.832.12.684.638l-5.454 19.086c-.15.529-.455.547-.679.045L12 14l6-8-8 6-8.054-2.685z"
+                  ></path>
+                </svg>
+              </div>
+            </div>
+            <span>Conversar no WhatsApp</span>
+          </button>       
+        </article>
+        <div class="map-card reveal parallax" data-speed="0">
+          <iframe
+            title="Mapa — Dra. Mariana Geisel, Av. Getúlio Vargas 4831, Canoas"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Av.+Get%C3%BAlio+Vargas%2C+4831+-+Sala+409%2C+Canoas+-+RS%2C+92020-333%2C+Brasil&output=embed">
+          </iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 7.2c-2.65 0-4.8 2.15-4.8 4.8s2.15 4.8 4.8 4.8 4.8-2.15 4.8-4.8-2.15-4.8-4.8-4.8zm0 7.9c-1.71 0-3.1-1.39-3.1-3.1s1.39-3.1 3.1-3.1 3.1 1.39 3.1 3.1-1.39 3.1-3.1 3.1z"/>
+          <path d="M16.8 6.4c0 .66-.54 1.2-1.2 1.2s-1.2-.54-1.2-1.2.54-1.2 1.2-1.2 1.2.54 1.2 1.2z"/>
+          <path d="M12 2c2.82 0 3.17.01 4.28.06 1.1.05 1.85.24 2.51.51.68.27 1.26.64 1.84 1.22.58.58.95 1.16 1.22 1.84.27.66.46 1.41.51 2.51.05 1.11.06 1.46.06 4.28s-.01 3.17-.06 4.28c-.05 1.1-.24 1.85-.51 2.51-.27.68-.64 1.26-1.22 1.84-.58.58-1.16.95-1.84 1.22-.66.27-1.41.46-2.51.51C15.17 21.99 14.82 22 12 22s-3.17-.01-4.28-.06c-1.1-.05-1.85-.24-2.51-.51-.68-.27-1.26-.64-1.84-1.22-.58-.58-.95-1.16-1.22-1.84-.27-.66-.46-1.41-.51-2.51C2.01 15.17 2 14.82 2 12s.01-3.17.06-4.28c.05-1.1.24-1.85.51-2.51.27-.68.64-1.26 1.22-1.84.58-.58 1.16-.95 1.84-1.22.66-.27 1.41-.46 2.51-.51C8.83 2.01 9.18 2 12 2zm0-1.8c-2.87 0-3.23.01-4.36.06-1.12.05-1.89.23-2.56.49a5.46 5.46 0 0 0-1.97 1.29 5.46 5.46 0 0 0-1.29 1.97c-.26.67-.44 1.44-.49 2.56-.05 1.13-.06 1.49-.06 4.36s.01 3.23.06 4.36c.05 1.12.23 1.89.49 2.56.28.74.66 1.37 1.29 1.97.6.63 1.23 1.01 1.97 1.29.67.26 1.44.44 2.56.49 1.13.05 1.49.06 4.36.06s3.23-.01 4.36-.06c1.12-.05 1.89-.23 2.56-.49a5.46 5.46 0 0 0 1.97-1.29 5.46 5.46 0 0 0 1.29-1.97c.26-.67.44-1.44.49-2.56.05-1.13.06-1.49.06-4.36s-.01-3.23-.06-4.36c-.05-1.12-.23-1.89-.49-2.56a5.46 5.46 0 0 0-1.29-1.97 5.46 5.46 0 0 0-1.97-1.29c-.67-.26-1.44-.44-2.56-.49C15.23 .2 14.87.2 12 .2z"/>
+        </svg>
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </a>
+      <a href="https://api.whatsapp.com/send?phone=5551999999999&text=Ol%C3%A1%2C%20Dra.%20Mariana%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </a>
+    </div>
+    © 2026 Dra. Mariana Geisel · Estética Regenerativa · Canoas/RS
+  </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://api.whatsapp.com/send?phone=5551999999999&text=Ol%C3%A1%2C%20Dra.%20Mariana%21%20Gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Abrir conversa no WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <script>
+    const revealItems = document.querySelectorAll(".reveal");
+    const progress = document.getElementById("progress");
+    const parallaxItems = document.querySelectorAll(".parallax");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.18 }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    function updateScrollEffects() {
+      const scrolled = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progressPercent = maxScroll > 0 ? (scrolled / maxScroll) * 100 : 0;
+      progress.style.width = progressPercent + "%";
+
+      parallaxItems.forEach((item) => {
+        const speed = Number(item.dataset.speed || 0.05);
+        const y = scrolled * speed;
+        // Usa `translate` para não sobrescrever o `transform` do efeito `reveal`.
+        item.style.translate = `0px ${y}px`;
+      });
+    }
+
+    window.addEventListener("scroll", updateScrollEffects, { passive: true });
+    updateScrollEffects();
+
+    (function initGalleryMobileCarousel() {
+      const track = document.getElementById("galleryTrack");
+      const dotsWrap = document.getElementById("galleryDots");
+      if (!track || !dotsWrap) return;
+
+      const items = Array.from(track.querySelectorAll(".gallery-item"));
+      const mqMobile = window.matchMedia("(max-width: 640px)");
+      const mqReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let scrollHandler = null;
+
+      function smoothBehavior() {
+        return mqReduceMotion.matches ? "auto" : "smooth";
+      }
+
+      function updateActiveDot(index) {
+        dotsWrap.querySelectorAll(".gallery-dot").forEach((btn, i) => {
+          const on = i === index;
+          btn.setAttribute("aria-current", on ? "true" : "false");
+        });
+      }
+
+      function buildDots() {
+        dotsWrap.replaceChildren();
+        items.forEach((_, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "gallery-dot";
+          btn.setAttribute("aria-label", `Ir para a foto ${i + 1} de ${items.length}`);
+          btn.addEventListener("click", () => {
+            items[i].scrollIntoView({
+              behavior: smoothBehavior(),
+              block: "nearest",
+              inline: "center",
+            });
+          });
+          dotsWrap.appendChild(btn);
+        });
+        updateActiveDot(0);
+      }
+
+      function syncActiveDotFromScroll() {
+        if (!mqMobile.matches || items.length === 0) return;
+        const r = track.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        items.forEach((el, i) => {
+          const er = el.getBoundingClientRect();
+          const mid = er.left + er.width / 2;
+          const d = Math.abs(mid - cx);
+          if (d < bestDist) {
+            bestDist = d;
+            bestIdx = i;
+          }
+        });
+        updateActiveDot(bestIdx);
+      }
+
+      function attachScrollSync() {
+        if (scrollHandler) {
+          track.removeEventListener("scroll", scrollHandler);
+          scrollHandler = null;
+        }
+        if (!mqMobile.matches || items.length === 0) return;
+
+        scrollHandler = () => {
+          syncActiveDotFromScroll();
+        };
+        track.addEventListener("scroll", scrollHandler, { passive: true });
+        requestAnimationFrame(syncActiveDotFromScroll);
+      }
+
+      function syncFromMedia() {
+        const mobile = mqMobile.matches;
+        if (mobile) {
+          track.setAttribute("aria-roledescription", "carrossel");
+          buildDots();
+          attachScrollSync();
+        } else {
+          track.removeAttribute("aria-roledescription");
+          track.scrollLeft = 0;
+          dotsWrap.replaceChildren();
+          if (scrollHandler) {
+            track.removeEventListener("scroll", scrollHandler);
+            scrollHandler = null;
+          }
+        }
+      }
+
+      syncFromMedia();
+      mqMobile.addEventListener("change", syncFromMedia);
+    })();
+
+    const REVIEWS_API_URL =
+      typeof window.GOOGLE_REVIEWS_API_URL === "string"
+        ? window.GOOGLE_REVIEWS_API_URL
+        : "/api/google-reviews";
+
+    const FALLBACK_REVIEWS = [
+      {
+        author: "Patrícia Martins Crestani",
+        rating: 5,
+        relativeTime: "7 meses atrás",
+        text:
+          "Desde a recepção até o atendimento, transmite cuidado, atenção e segurança. Experiência sempre acolhedora; dedicada e domina com excelência o que faz.",
+      },
+      {
+        author: "Carine Hirschmann",
+        rating: 5,
+        relativeTime: "7 meses atrás",
+        text:
+          "Confio nela de olhos fechados. Respeita muito o teu desejo, sabe ouvir a paciente e entender como ninguém. Super competente.",
+      },
+      {
+        author: "Fabiele Lima",
+        rating: 5,
+        relativeTime: "4 meses atrás",
+        text:
+          "A doutora Mari e sua equipe foram muito solícitas. Consulta esclarecedora, leve e divertida. Amando os resultados!",
+      },
+      {
+        author: "consultpiata",
+        rating: 5,
+        relativeTime: "8 meses atrás",
+        text:
+          "Clínica linda, ambiente agradável e acolhedor. Incrível a segurança que a Dra. Mariana nos passa.",
+      },
+      {
+        author: "Lisi Pereira",
+        rating: 5,
+        relativeTime: "7 meses atrás",
+        text:
+          "Transborda bondade e talento. Acolhedora, passa segurança e tranquilidade com leveza ao explicar.",
+      },
+      {
+        author: "Marlisi Nunes",
+        rating: 5,
+        relativeTime: "8 meses atrás",
+        text:
+          "Excelente profissional e um ser humano incrível. Escuta ativa e extremamente cuidadosa com as necessidades reais.",
+      },
+      {
+        author: "Cristina Lanzini",
+        rating: 5,
+        relativeTime: "8 meses atrás",
+        text:
+          "Lugar maravilhoso, pessoas maravilhosas. Há anos ela cuida de mim; as mãos da Mari transformam — resultados incríveis.",
+      },
+      {
+        author: "Adriana Pereira",
+        rating: 5,
+        relativeTime: "8 meses atrás",
+        text:
+          "MARAVILHOSA! Mãos de fada, profissional de excelência. Impecável — profissional e ser humano incrível.",
+      },
+      {
+        author: "Ana Lúcia Maciel Laner",
+        rating: 5,
+        relativeTime: "7 meses atrás",
+        text:
+          "Explica tudo com carinho e muita segurança. A equipe também é maravilhosa; ambiente acolhedor.",
+      },
+      {
+        author: "Iza Freitas",
+        rating: 5,
+        relativeTime: "há 1 ano",
+        text:
+          "Simpática, atenciosa e gentil; muito competente e atualizada com o que há de melhor. Especial e confiável.",
+      },
+      {
+        author: "Carol Azevedo",
+        rating: 5,
+        relativeTime: "8 meses atrás",
+        text:
+          "Fantástica! Dedicada e super atenciosa, prezando pela naturalidade e pela vontade do cliente.",
+      },
+      {
+        author: "Marcia Carneiro",
+        rating: 5,
+        relativeTime: "8 meses atrás",
+        text:
+          "Clínica aconchegante. Profissional com muita competência — me deixou tranquila antes, durante e depois da consulta.",
+      },
+    ];
+
+    function starRow(rating) {
+      const r = Math.round(Math.min(5, Math.max(0, Number(rating) || 0)));
+      return "★".repeat(r) + "☆".repeat(5 - r);
+    }
+
+    function googleLogoSvg() {
+      return (
+        '<svg class="review-google-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>' +
+        '<path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>' +
+        '<path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>' +
+        '<path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>' +
+        "</svg>"
+      );
+    }
+
+    function avatarPlaceholder(name) {
+      const d = document.createElement("div");
+      d.className = "review-avatar review-avatar--ph";
+      d.textContent = (name || "?").charAt(0).toUpperCase();
+      d.setAttribute("aria-hidden", "true");
+      return d;
+    }
+
+    function renderReviewCard(review) {
+      const article = document.createElement("article");
+      article.className = "review-card review-card--google";
+
+      const top = document.createElement("div");
+      top.className = "review-card-top";
+
+      const sr = document.createElement("span");
+      sr.className = "review-stars";
+      sr.setAttribute("aria-label", `${review.rating} de 5 estrelas`);
+      sr.textContent = starRow(review.rating);
+
+      const logoWrap = document.createElement("div");
+      logoWrap.innerHTML = googleLogoSvg();
+
+      top.appendChild(sr);
+      top.appendChild(logoWrap.firstElementChild);
+
+      const p = document.createElement("p");
+      p.className = "review-card-text";
+      p.textContent = review.text || "";
+
+      const authorRow = document.createElement("div");
+      authorRow.className = "review-card-author";
+
+      if (review.photo) {
+        const img = document.createElement("img");
+        img.className = "review-avatar";
+        img.src = review.photo;
+        img.alt = "";
+        img.width = 44;
+        img.height = 44;
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.referrerPolicy = "no-referrer";
+        img.addEventListener("error", () => {
+          img.replaceWith(avatarPlaceholder(review.author));
+        });
+        authorRow.appendChild(img);
+      } else {
+        authorRow.appendChild(avatarPlaceholder(review.author));
+      }
+
+      const info = document.createElement("div");
+      const nameEl = document.createElement("strong");
+      nameEl.className = "review-name";
+      nameEl.textContent = review.author || "Cliente";
+
+      const meta = document.createElement("span");
+      meta.className = "review-meta-line";
+      meta.textContent = review.relativeTime
+        ? `Google · ${review.relativeTime}`
+        : "Google";
+
+      info.appendChild(nameEl);
+      info.appendChild(meta);
+      authorRow.appendChild(info);
+
+      article.appendChild(top);
+      article.appendChild(p);
+      article.appendChild(authorRow);
+
+      return article;
+    }
+
+    async function initReviews() {
+      const reviewsTrack = document.getElementById("reviewsTrack");
+      const reviewsCarousel = document.getElementById("reviewsCarousel");
+      const summary = document.getElementById("reviewsSummary");
+
+      let list = [];
+      let aggregateRating = 5;
+      let userRatingCount = null;
+
+      const canFetch =
+        typeof location !== "undefined" &&
+        location.protocol !== "file:" &&
+        REVIEWS_API_URL;
+
+      if (canFetch) {
+        try {
+          const res = await fetch(REVIEWS_API_URL, { credentials: "same-origin" });
+          const data = await res.json();
+          if (res.ok && Array.isArray(data.reviews) && data.reviews.length > 0) {
+            list = data.reviews;
+            if (typeof data.rating === "number") aggregateRating = data.rating;
+            if (typeof data.userRatingCount === "number") {
+              userRatingCount = data.userRatingCount;
+            }
+          }
+        } catch (_) {
+          /* mantém fallback */
+        }
+      }
+
+      if (list.length === 0) {
+        list = FALLBACK_REVIEWS;
+      }
+
+      reviewsTrack.innerHTML = "";
+      list.forEach((r) => reviewsTrack.appendChild(renderReviewCard(r)));
+
+      if (summary) {
+        const ratingLabel = aggregateRating.toFixed(1).replace(".", ",");
+        const countPart =
+          userRatingCount != null ? ` · ${userRatingCount} avaliações` : "";
+        summary.innerHTML =
+          "<strong>" +
+          starRow(Math.round(aggregateRating)) +
+          "</strong> · <strong>" +
+          ratingLabel +
+          " no Google</strong>" +
+          countPart;
+      }
+
+      reviewsCarousel.setAttribute("aria-busy", "false");
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const originals = Array.from(reviewsTrack.children);
+      originals.forEach((c) => reviewsTrack.appendChild(c.cloneNode(true)));
+
+      if (reduceMotion) {
+        reviewsCarousel.classList.add("reviews-carousel--scroll");
+        return;
+      }
+
+      let reviewsPaused = false;
+      let reviewsOffset = 0;
+      const reviewsSpeed = 0.55;
+
+      function animateReviews() {
+        if (!reviewsPaused) {
+          reviewsOffset += reviewsSpeed;
+          if (reviewsOffset >= 0) {
+            reviewsOffset = -(reviewsTrack.scrollWidth / 2);
+          }
+          reviewsTrack.style.transform = "translateX(" + reviewsOffset + "px)";
+        }
+        requestAnimationFrame(animateReviews);
+      }
+
+      requestAnimationFrame(() => {
+        reviewsOffset = -(reviewsTrack.scrollWidth / 2);
+        animateReviews();
+      });
+
+      reviewsCarousel.addEventListener("mouseenter", () => {
+        reviewsPaused = true;
+      });
+      reviewsCarousel.addEventListener("mouseleave", () => {
+        reviewsPaused = false;
+      });
+    }
+
+    initReviews();
+  </script>
+</body>
+</html>
